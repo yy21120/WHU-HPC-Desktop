@@ -1,6 +1,50 @@
-# WHU HPC Desktop Controller 使用说明
+# WHU HPC Desktop Controller
 
-这是一个面向武汉大学超算日常使用的 Windows 桌面工具，把 SSH 终端、SFTP 文件管理、Slurm 作业脚本、作业追踪、日志检查和队列仪表盘整合在一个界面里。
+[![CI](https://github.com/yy21120/WHU-HPC-Desktop/actions/workflows/ci.yml/badge.svg)](https://github.com/yy21120/WHU-HPC-Desktop/actions)
+
+一个面向武汉大学高性能计算平台日常使用场景的 Windows 桌面客户端，将 SSH 终端、SFTP 文件管理、Slurm 作业提交与追踪、日志检查和队列监控整合到统一界面中。
+
+> 本项目为个人开发项目，并非武汉大学官方软件。
+
+## 项目亮点
+
+- 统一管理多个 HPC 登录配置与连接会话
+- 基于 Paramiko 实现 SSH 命令执行和 SFTP 文件传输
+- 集成 Slurm 作业模板、提交、取消、追踪和日志报警
+- 支持交互终端、批量终端以及远程文件拖拽上传
+- 密码通过 Windows 凭据管理器保存，不写入明文配置文件
+- 使用 PyInstaller 生成可分发的 Windows 桌面程序
+- 配置 GitHub Actions 自动检查 Python 和 Shell 脚本语法
+
+## 技术栈
+
+`Python` · `Tkinter` · `Paramiko` · `SFTP` · `Slurm` · `PyInstaller` · `GitHub Actions`
+
+## 界面预览
+
+### 主界面
+
+![主界面](docs/images/overview.png)
+
+### 文件管理
+
+![SFTP 文件管理](docs/images/file-manager.png)
+
+### 作业追踪
+
+![Slurm 作业追踪](docs/images/job-dashboard.png)
+
+## 系统架构
+
+```mermaid
+flowchart LR
+    UI["Tkinter 桌面界面"] --> CLIENT["HPC Client"]
+    CLIENT --> SSH["SSH 命令与终端"]
+    CLIENT --> SFTP["SFTP 文件管理"]
+    SSH --> SLURM["Slurm 作业系统"]
+    UI --> KEYRING["Windows 凭据管理器"]
+    UI --> TEMPLATES["作业脚本模板"]
+```
 
 ## 1. 环境准备
 
