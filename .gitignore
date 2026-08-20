@@ -1,0 +1,42 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Packaging and PyInstaller output
+build/
+dist/
+*.egg-info/
+*.manifest
+
+# Local application state and credentials
+.whu_hpc_desktop/
+profiles.json
+startup_error.log
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary archives
+*.log
+*.tmp
+*.zip
+
