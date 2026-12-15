@@ -6,6 +6,14 @@
 
 > 本项目为个人开发项目，并非武汉大学官方软件。
 
+## 下载 Windows v20
+
+1. 从 [v20 发布页](https://github.com/yy21120/WHU-HPC-Desktop/releases/tag/v20) 下载 `WHU-HPC-Desktop-v20-windows-x64.zip`。推荐 Windows 10 或 11（64 位）。
+2. 完整解压 ZIP，打开 `WHU-HPC-Desktop` 文件夹并双击 `WHU-HPC-Desktop.exe`。运行库在同目录的 `_internal` 中，请保留整个文件夹。
+3. 在登录窗口填写获授权的超算账号以及管理员提供的 SSH、SFTP 地址和端口。按所在单位要求连接校园网或 VPN，并选择密码或 SSH 密钥认证。
+
+便携版已包含 Python、Tcl/Tk、Paramiko、keyring 和 tkinterdnd2。Xshell 和 Xftp 是可选的外部工具。Slurm 由超算服务器提供。从源码运行或重新打包时，按下方环境准备安装对应依赖。
+
 ## 项目亮点
 
 - 统一管理多个 HPC 登录配置与连接会话
@@ -48,7 +56,7 @@ flowchart LR
 
 ## 1. 环境准备
 
-建议使用 Python 3.10 或更新版本，并确保安装了 Tcl/Tk。
+源码运行推荐 Python 3.12（64 位）。安装 Python 时勾选 `Tcl/Tk and IDLE`，并确认 `python` 命令可用。`requirements.txt` 会安装 SSH/SFTP 依赖 Paramiko、系统凭据依赖 keyring 和拖拽依赖 tkinterdnd2。重新打包还需要 `requirements-build.txt` 中的 PyInstaller。
 
 先检查 Tkinter 是否正常：
 
